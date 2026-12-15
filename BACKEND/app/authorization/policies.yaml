@@ -1,0 +1,104 @@
+version: 1
+
+# Evaluation rules:
+#   1. Default is DENY.
+#   2. If any matching "deny" policy fires, the request is denied (deny overrides allow).
+#   3. Otherwise the request is allowed if at least one "allow" policy matches.
+#   Operands starting with "$" are attribute paths ($user.id, $project.owner_id, ...).
+#   Anything else is a literal value.
+
+policies:
+  # ---- Global ----
+  - id: deny-inactive-users
+    action: "*"
+    effect: deny
+    message: Your account is inactive
+    condition: { left: "$user.is_active", op: eq, right: false }
+
+  # ---- Projects ----
+  - id: project-view-members-only
+    action: "project:view"
+    effect: allow
+    message: You are not a member of this project
+    condition: { left: "$user.id", op: in, right: "$project.member_ids" }
+
+  - id: project-update-owner-only
+    action: "project:update"
+    effect: allow
+    message: Only the project owner can update this project
+    condition: { left: "$user.id", op: eq, right: "$project.owner_id" }
+
+  - id: project-delete-owner-only
+    action: "project:delete"
+    effect: allow
+    message: Only the project owner can delete this project
+    condition: { left: "$user.id", op: eq, right: "$project.owner_id" }
+
+  - id: project-manage-members-owner-only
+    action: "project:manage_members"
+    effect: allow
+    message: Only the project owner can manage members
+    condition: { left: "$user.id", op: eq, right: "$project.owner_id" }
+
+  # ---- Tasks ----
+  - id: task-create-members-only
+    action: "task:create"
+    effect: allow
+    message: Only project members can create tasks
+    condition: { left: "$user.id", op: in, right: "$project.member_ids" }
+
+  - id: task-view-members-only
+    action: "task:view"
+    effect: allow
+    message: You are not a member of this project
+    condition: { left: "$user.id", op: in, right: "$project.member_ids" }
+
+  - id: task-update-creator-or-assignee
+    action: "task:update"
+    effect: allow
+    message: Only the task creator or the assignee can update this task
+    condition:
+      all:
+        - { left: "$user.id", op: in, right: "$project.member_ids" }
+        - any:
+            - { left: "$user.id", op: eq, right: "$task.created_by_id" }
+            - { left: "$user.id", op: eq, right: "$task.assignee_id" }
+
+  # Task delete = (status is Todo) AND (user is project owner).
+  # Split into an allow (owner) and a deny (not Todo) so each failure
+  # gets its own clear message.
+  - id: task-delete-owner-only
+    action: "task:delete"
+    effect: allow
+    message: Only the project owner can delete tasks
+    condition: { left: "$user.id", op: eq, right: "$project.owner_id" }
+
+  - id: task-delete-only-when-todo
+    action: "task:delete"
+    effect: deny
+    message: Only tasks with status Todo can be deleted
+    condition: { left: "$task.status", op: ne, right: todo }
+
+  # Task completion. Evaluated against the task state AFTER the proposed update.
+  - id: task-complete-members-only
+    action: "task:complete"
+    effect: allow
+    message: Only project members can complete tasks
+    condition: { left: "$user.id", op: in, right: "$project.member_ids" }
+
+  - id: task-complete-requires-assignee
+    action: "task:complete"
+    effect: deny
+    on_deny: unprocessable
+    message: A task must have an assignee before it can be completed
+    condition: { left: "$task.assignee_id", op: is_null }
+
+  - id: task-complete-requires-details
+    action: "task:complete"
+    effect: deny
+    on_deny: unprocessable
+    message: A task needs a description and a due date before it can be completed
+    condition:
+      any:
+        - { left: "$task.description", op: falsy }
+        - { left: "$task.due_date", op: falsy }
