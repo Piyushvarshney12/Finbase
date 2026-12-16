@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ApiError, getErrorMessage } from "@/api/client";
-import { TASK_PRIORITIES, TASK_STATUSES } from "@/api/constants";
+import { TASK_PRIORITIES, TASK_STATUSES } from "@/api/constant";
 import { Button } from "@/components/ui/Button";
 import { FormError } from "@/components/ui/FormError";
 import { Input, Textarea } from "@/components/ui/Input";

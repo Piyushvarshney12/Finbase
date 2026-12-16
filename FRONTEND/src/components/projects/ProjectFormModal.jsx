@@ -11,7 +11,7 @@ import { useCreateProject, useUpdateProject } from "@/hooks/useProjects";
 import { useToast } from "@/hooks/useToast";
 import { PROJECT_STATUS_LABELS } from "@/lib/format";
 import { projectSchema } from "@/lib/schemas";
-import { PROJECT_STATUSES } from "@/api/constants";
+import { PROJECT_STATUSES } from "@/api/constant";
 
 export function ProjectFormModal({ open, onClose, project = null, onSaved }) {
   return (

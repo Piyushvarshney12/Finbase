@@ -1,5 +1,5 @@
 import { getErrorMessage } from "@/api/client";
-import { TASK_STATUSES } from "@/api/constants";
+import { TASK_STATUSES } from "@/api/constant";
 import { StatusBadge } from "@/components/ui/Badge";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";

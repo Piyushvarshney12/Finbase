@@ -13,7 +13,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { useProjects } from "@/hooks/useProjects";
 import { cn } from "@/lib/cn";
 import { PROJECT_STATUS_LABELS } from "@/lib/format";
-import { PROJECT_STATUSES } from "@/api/constants";
+import { PROJECT_STATUSES } from "@/api/constant";
 
 const PAGE_SIZE = 9;
 
