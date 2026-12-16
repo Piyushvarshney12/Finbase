@@ -83,10 +83,15 @@ class TaskRepository:
         return items, int(total)
 
     def unassign_user(self, project_id: int, user_id: int) -> int:
-        """Used when a member is removed from a project."""
+        """Used when a member is removed. Completed tasks keep their assignee
+        as history; open tasks are unassigned."""
         result = self.db.execute(
             update(Task)
-            .where(Task.project_id == project_id, Task.assignee_id == user_id)
+            .where(
+                Task.project_id == project_id,
+                Task.assignee_id == user_id,
+                Task.status != TaskStatus.COMPLETED.value,
+            )
             .values(assignee_id=None)
         )
         return result.rowcount

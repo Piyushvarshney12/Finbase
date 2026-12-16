@@ -1,9 +1,10 @@
 from datetime import datetime
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, EmailStr, StringConstraints, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints, model_validator
 
 from app.models.enums import ProjectStatus
+from app.schemas.common import PaginationParams
 
 ProjectName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=150)]
 
@@ -60,3 +61,9 @@ class MemberRead(BaseModel):
 
 class ProjectDetail(ProjectRead):
     members: list[MemberRead] = []
+
+class ProjectFilters(PaginationParams):
+    """Query parameters for GET /projects"""
+
+    status: ProjectStatus | None = None
+    search: str | None = Field(None, max_length=100)
