@@ -25,3 +25,9 @@ export const registerSchema = z
     message: "Passwords do not match",
     path: ["confirmPassword"],
   });
+
+export const projectSchema = z.object({
+  name: z.string().trim().min(1, "Project name is required").max(150, "Name is too long (max 150)"),
+  description: z.string().trim().max(2000, "Description is too long (max 2000)").optional(),
+  status: z.enum(["active", "archived"]).optional(),
+});
