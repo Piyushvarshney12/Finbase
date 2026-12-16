@@ -1,10 +1,11 @@
-from fastapi import APIRouter
+from fastapi import APIRouter , Response
 
 from app.api.deps import AuthServiceDep, CurrentAuth, CurrentUser
 from app.api.responses import ok
 from app.schemas.auth import AuthData, LoginRequest, RegisterRequest
 from app.schemas.common import ApiResponse
 from app.schemas.user import UserRead
+from app.api.cookies import clear_auth_cookie, set_auth_cookie
 
 router = APIRouter()
 
@@ -16,8 +17,10 @@ router = APIRouter()
     summary="Register a new user",
     responses={409: {"description": "Email already registered"}},
 )
-def register(data: RegisterRequest, service: AuthServiceDep):
-    return ok(service.register(data), "Registration successful")
+def register(data: RegisterRequest, response: Response, service: AuthServiceDep):
+    auth = service.register(data)
+    set_auth_cookie(response, auth.token.access_token, auth.token.expires_in)
+    return ok(auth, "Registration successful")
 
 
 @router.post(
@@ -26,8 +29,10 @@ def register(data: RegisterRequest, service: AuthServiceDep):
     summary="Log in and receive an access token",
     responses={401: {"description": "Invalid credentials"}},
 )
-def login(data: LoginRequest, service: AuthServiceDep):
-    return ok(service.login(data), "Login successful")
+def login(data: LoginRequest, response: Response, service: AuthServiceDep):
+    auth = service.login(data)
+    set_auth_cookie(response, auth.token.access_token, auth.token.expires_in)
+    return ok(auth, "Login successful")
 
 
 @router.post(
@@ -35,9 +40,10 @@ def login(data: LoginRequest, service: AuthServiceDep):
     response_model=ApiResponse[None],
     summary="Revoke the current access token",
 )
-def logout(auth: CurrentAuth, service: AuthServiceDep):
+def logout(auth: CurrentAuth, response: Response, service: AuthServiceDep):
     _, payload = auth
     service.logout(payload)
+    clear_auth_cookie(response)
     return ok(None, "Logged out successfully")
 
 
