@@ -5,7 +5,7 @@ import { PriorityBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { PageLoader } from "@/components/ui/spinner";
+import { PageLoader } from "@/components/ui/Spinner";
 import { StatusSelect } from "@/components/tasks/StatusSelect";
 import { TaskFormModal } from "@/components/tasks/TaskFormModal";
 import { useAuth } from "@/hooks/useAuth";

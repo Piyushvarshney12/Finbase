@@ -1,5 +1,5 @@
 import { cn } from "@/lib/cn";
-import { Spinner } from "./spinner";
+import { Spinner } from "./Spinner";
 
 const VARIANTS = {
   primary: "bg-indigo-600 text-white shadow-sm hover:bg-indigo-700",

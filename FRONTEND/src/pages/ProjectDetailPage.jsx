@@ -5,7 +5,7 @@ import { Badge, ProjectStatusBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { PageLoader } from "@/components/ui/spinner";
+import { PageLoader } from "@/components/ui/Spinner";
 import { MembersPanel } from "@/components/projects/MembersPanel";
 import { ProjectFormModal } from "@/components/projects/ProjectFormModal";
 import { TasksSection } from "@/components/tasks/TasksSection";

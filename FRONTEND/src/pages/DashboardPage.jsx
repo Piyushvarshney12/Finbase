@@ -3,7 +3,7 @@ import { ProjectStatusBadge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { PageLoader } from "@/components/ui/spinner";
+import { PageLoader } from "@/components/ui/Spinner";
 import { useAuth } from "@/hooks/useAuth";
 import { useDashboardStats } from "@/hooks/useDashboard";
 import { useProjects } from "@/hooks/useProjects";

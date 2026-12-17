@@ -6,7 +6,7 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { Input } from "@/components/ui/Input";
 import { Pagination } from "@/components/ui/Pagination";
 import { Select } from "@/components/ui/Select";
-import { PageLoader } from "@/components/ui/spinner";
+import { PageLoader } from "@/components/ui/Spinner";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useTasks } from "@/hooks/useTasks";
 import { PRIORITY_LABELS, TASK_STATUS_LABELS } from "@/lib/format";

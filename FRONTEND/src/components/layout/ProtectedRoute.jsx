@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import { PageLoader } from "@/components/ui/spinner";
+import { PageLoader } from "@/components/ui/Spinner";
 import { useAuth } from "@/hooks/useAuth";
 
 /** Wraps routes that need a session. Remembers where the user was heading. */

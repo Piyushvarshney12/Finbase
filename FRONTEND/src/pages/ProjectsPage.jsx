@@ -8,7 +8,7 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { Input } from "@/components/ui/Input";
 import { Pagination } from "@/components/ui/Pagination";
 import { Select } from "@/components/ui/Select";
-import { PageLoader } from "@/components/ui/spinner";
+import { PageLoader } from "@/components/ui/Spinner";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useProjects } from "@/hooks/useProjects";
 import { cn } from "@/lib/cn";
